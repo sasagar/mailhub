@@ -128,7 +128,7 @@ spec:
             - name: AGENTIC_INBOX_URL
               value: https://agentic-inbox.love-rox.cc
             - name: AGENTIC_INBOX_DOMAINS
-              value: love-rox.cc,kizami.dev,bktsk.app
+              value: love-rox.cc,kizami.dev,bktsk.app,maiblog.dev
             - name: AGENTIC_INBOX_CLIENT_ID_FILE
               value: /run/secrets/agentic-inbox/AGENTIC_INBOX_CLIENT_ID
             - name: AGENTIC_INBOX_CLIENT_SECRET_FILE
