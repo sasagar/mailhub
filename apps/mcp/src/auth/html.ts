@@ -18,6 +18,13 @@ export const CONSENT_SCRIPT =
   "document.querySelector('form').addEventListener('submit',function(e){var b=this.querySelector('button[type=submit]');if(b.disabled){e.preventDefault();return}b.disabled=true;b.classList.add('busy');b.textContent='Cloudflare Access に移動しています…'})"
 export const CONSENT_SCRIPT_HASH = 'sha256-hwC7mhrvEt8fUpA8NjVsJQ8llr9bbRaZxR6h4qtqnY0='
 
+// 同意フォームの送信後にたどる先。Access にログイン済みだと、Access → /callback → クライアントの戻り先まで
+// 操作なしの転送が続き、最後の戻り先にも form-action が効く。戻り先を入れないと、認可コードを発行した後に
+// ブラウザが転送を止める。redirectUri は isAllowedRedirect で確かめたものだけを渡すこと
+export function consentRedirectOrigins(accessAuthorizationUrl: string, redirectUri: string): string[] {
+  return [...new Set([new URL(accessAuthorizationUrl).origin, new URL(redirectUri).origin])]
+}
+
 // formActionOrigins: 同意フォームの送信後にリダイレクトする先。Chrome は form-action をリダイレクト先にも
 // 適用するので、Access のログイン画面を入れないと送信後に画面が止まる（送信自体はサーバーで処理済みになる）
 export function securityHeaders(formActionOrigins: string[], extra: HeadersInit = {}): Headers {
