@@ -2,7 +2,7 @@ import type { AuthRequest, OAuthHelpers } from '@cloudflare/workers-oauth-provid
 import { isAllowedEmail, isScope, SCOPES, type Props, type Scope } from '../scopes.ts'
 import { IMAGE_PREFIX, serveImage } from '../images.ts'
 import { isAllowedRedirect } from './redirects.ts'
-import { renderConsent, securityHeaders } from './html.ts'
+import { consentRedirectOrigins, renderConsent, securityHeaders } from './html.ts'
 import { authorizeUrl, createPkce, exchangeCode, sha256, verifyIdToken } from './upstream.ts'
 
 type AuthEnv = Env & { OAUTH_PROVIDER: OAuthHelpers }
@@ -117,7 +117,7 @@ async function showConsent(request: Request, env: AuthEnv) {
     origin: new URL(request.url).origin,
   })
   return new Response(html, {
-    headers: securityHeaders([new URL(env.ACCESS_AUTHORIZATION_URL).origin], {
+    headers: securityHeaders(consentRedirectOrigins(env.ACCESS_AUTHORIZATION_URL, oauthReqInfo.redirectUri), {
       'Set-Cookie': cookie(request, BROWSER_COOKIE, browser),
     }),
   })
